@@ -8,8 +8,11 @@ Run `make` from this repository to build `nob` and install the configuration lin
 
 - `~/.codex/skills`
 - `~/.config/opencode/skills`
+- `~/.gemini/config/skills` (Google Antigravity App and IDE)
 
-Adding or editing a skill in `.ai/skills` makes it available to both tools. Grill Me delegates to Grilling, which requires the question/user-input tool whenever usable. Old OpenCode skill and agent definitions have been removed; `opencode/skills` is a relative compatibility link for existing installations that link the whole OpenCode config directory.
+Claude Code keeps its own skills in `~/.claude/skills`, so setup links only `zig-coding`, `grill-me`, and `grilling` there (`~/.claude/skills/<name>`). Grill Me hands off to Grilling, so both must be linked; in Claude Code, run it as `/grill-me`. Remove any older `zig-coding` plugin with `/plugin` so it does not shadow this copy.
+
+Adding or editing a skill in `.ai/skills` makes it available to all three tools. Antigravity uses its [documented global skills directory](https://antigravity.google/docs/skills); start a new conversation after setup to discover newly added skills. Grill Me delegates to Grilling, which requires the question/user-input tool whenever usable. Old OpenCode skill and agent definitions have been removed; `opencode/skills` is a relative compatibility link for existing installations that link the whole OpenCode config directory.
 
 Setup replaces existing destinations with links to the shared files and folders. Existing files, directories, and different links are moved to numbered paths under `~/.dotfiles-backups` first. Matching links are left alone. Backups remain outside skill discovery paths. Setup stops with a nonzero exit code on failure; already completed links are retained.
 

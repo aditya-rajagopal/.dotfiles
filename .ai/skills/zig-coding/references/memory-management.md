@@ -16,6 +16,12 @@ Use `defer` for owned-resource cleanup and `errdefer` for partially constructed 
 
 Arena-backed slices die at reset/deinit. Copying a result to its longer-lived owner is one option when that allocation is authorized. Another is caller-provided output storage. Never return a borrowed scratch slice as an owned result.
 
+## Passing and constructing values
+
+- If an argument is more than 16 bytes and is not meant to be copied, pass it as `*const T`. This catches an accidental stack copy at the call site.
+- Construct large structs in place through an out pointer: `fn init(self: *T, ...) !void { self.* = .{ ... }; }`, called as `var value: T = undefined; try value.init(...);`. This gives pointer stability, allows immovable types, and avoids intermediate copies and stack growth. In-place initialization is viral: if any field is initialized in place, initialize its container in place too.
+- Group each allocation with its matching `defer`/`errdefer`, with a blank line before and after (see [style.md](style.md#formatting)).
+
 ## Failure atomicity and aliasing
 
 First choose the guarantee: unchanged logical state on error, valid but partially updated state, or another explicit contract. Reserve-first is useful in initialization and approved dynamic paths when growth is the only fallible preparation. It does not make later parsing, callbacks, I/O, or validation infallible.

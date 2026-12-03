@@ -4,6 +4,8 @@
 
 For the changed path, estimate workload sizes, work per item, peak memory, bytes copied, allocations, I/O calls, and the required latency/throughput. Account for frequency as well as individual operation cost. These estimates guide architecture before a benchmark exists; “measure first” is not permission to ignore an obviously poor algorithm or unbounded memory growth.
 
+Be explicit; minimize dependence on the compiler to do the right thing. Write the intended work directly rather than trusting the optimizer to remove it. Extract hot loops into standalone functions that take primitive arguments and no `self`: the compiler then need not prove it can cache struct fields in registers, and a reader can spot redundant computation.
+
 Separate control/setup work from the data path. Preallocate capacities, reuse scratch storage, batch operations, and arrange hot data for the accesses that dominate. Check worst-case and tail behavior: amortized container growth can still violate a latency budget. Necessary exceptions remain explicit and isolated.
 
 ## Concurrency and batching

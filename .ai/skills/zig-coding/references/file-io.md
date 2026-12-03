@@ -19,17 +19,22 @@ pub fn countEntries(
     io: std.Io,
     parent: std.Io.Dir,
     sub_path: []const u8,
-    max_entries: usize,
-) !usize {
-    var dir = try parent.openDir(io, sub_path, .{ .iterate = true });
-    defer dir.close(io);
-    var it = dir.iterate();
-    var count: usize = 0;
-    while (try it.next(io)) |_| {
-        if (count == max_entries) return error.EntryLimitExceeded;
-        count += 1;
+    entry_count_max: u32,
+) !u32 {
+    var directory = try parent.openDir(io, sub_path, .{ .iterate = true });
+    defer directory.close(io);
+
+    var iterator = directory.iterate();
+    var entry_count: u32 = 0;
+    while (try iterator.next(io)) |_| {
+        if (entry_count < entry_count_max) {
+            entry_count += 1;
+        } else {
+            return error.EntryLimitExceeded;
+        }
     }
-    return count;
+    std.debug.assert(entry_count <= entry_count_max);
+    return entry_count;
 }
 ```
 

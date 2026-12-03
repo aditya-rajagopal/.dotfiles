@@ -20,7 +20,11 @@ $Items = @(
     @{ Source = '.ai\AGENTS.md'; Destination = '.codex\AGENTS.md'; Directory = $false },
     @{ Source = '.ai\AGENTS.md'; Destination = '.config\opencode\AGENTS.md'; Directory = $false },
     @{ Source = '.ai\skills'; Destination = '.codex\skills'; Directory = $true },
-    @{ Source = '.ai\skills'; Destination = '.config\opencode\skills'; Directory = $true }
+    @{ Source = '.ai\skills'; Destination = '.config\opencode\skills'; Directory = $true },
+    @{ Source = '.ai\skills'; Destination = '.gemini\config\skills'; Directory = $true },
+    @{ Source = '.ai\skills\zig-coding'; Destination = '.claude\skills\zig-coding'; Directory = $true },
+    @{ Source = '.ai\skills\grill-me'; Destination = '.claude\skills\grill-me'; Directory = $true },
+    @{ Source = '.ai\skills\grilling'; Destination = '.claude\skills\grilling'; Directory = $true }
 )
 function Get-Entry([string]$Path) {
     # Enumerating the parent also finds dangling links on Windows PowerShell 5.1.

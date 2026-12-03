@@ -22,6 +22,11 @@ static const Transfer_Item items[] = {
     {".ai/AGENTS.md", ".config/opencode/AGENTS.md", false},
     {".ai/skills", ".codex/skills", true},
     {".ai/skills", ".config/opencode/skills", true},
+    {".ai/skills", ".gemini/config/skills", true},
+    // Claude Code keeps other skills in ~/.claude/skills, so link per skill.
+    {".ai/skills/zig-coding", ".claude/skills/zig-coding", true},
+    {".ai/skills/grill-me", ".claude/skills/grill-me", true},
+    {".ai/skills/grilling", ".claude/skills/grilling", true},
 };
 
 // lstat also detects dangling links, which must be preserved before replacement.
